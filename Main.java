@@ -1,41 +1,43 @@
-import java.util.Scanner;
+enum GameType {
+    action, sports, racing
+}
 
-public class Main {
+interface Game {
+    void play();
+}
+
+public class Gameprogram implements Game {
+
+    String player;
+    GameType type;
+
+    GameProgram(String player, GameType type) {
+        this.player = player;
+        this.type = type;
+    }
+
+    // Method Overloading
+    void showGame(String player) {
+        System.out.println("Player: " + player);
+    }
+
+    void showGame(String player, GameType type) {
+        System.out.println("Player: " + player);
+        System.out.println("Game Type: " + type);
+    }
+
+    // Interface Method
+    public void play() {
+        System.out.println(player + " is playing a " + type + " game.");
+    }
 
     public static void main(String[] args) {
 
-        Scanner scan = new Scanner(System.in);
+        GameProgram game = new GameProgram("Alex", GameType.sports);
 
-        System.out.println("===== BASKETBALL SCOREBOARD =====");
+        game.showGame("Alex");
+        game.showGame("Alex", GameType.sports);
 
-        Game.displaySport();
-
-        System.out.print("Enter first team name: ");
-        String name1 = scan.nextLine();
-
-        System.out.print("Enter second team name: ");
-        String name2 = scan.nextLine();
-
-        Team team1 = new Team(name1);
-        Team team2 = new Team(name2);
-
-        Game game = new Game(team1, team2);
-
-        for (int quarter = 1; quarter <= 4; quarter++) {
-
-            System.out.println("\nQuarter " + quarter);
-
-            System.out.print("Points for " + name1 + ": ");
-            int score1 = scan.nextInt();
-
-            System.out.print("Points for " + name2 + ": ");
-            int score2 = scan.nextInt();
-
-            game.addQuarterScore(score1, score2);
-        }
-
-        game.displayResults();
-
-        scan.close();
+        game.play();
     }
 }
